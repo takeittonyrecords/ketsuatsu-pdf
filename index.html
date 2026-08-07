@@ -314,7 +314,7 @@ function buildAgg(data, from, to){
       n:vs.length, avgS:favg(S), avgD:favg(D),
       maxS:Math.max(...S), maxD:Math.max(...D),
       minS:Math.min(...S), minD:Math.min(...D),
-      avgP:P.length?favg(P):null, maxP:P.length?Math.max(...P):null,
+      avgP:P.length?favg(P):null, maxP:P.length?Math.max(...P):null, minP:P.length?Math.min(...P):null,
       over, overPct: Math.round(over/vs.length*1000)/10
     };
   }
@@ -689,7 +689,7 @@ function drawSummaryPage(doc, name, R, from, to){
     ["最高値",           A?bp(A.maxS,A.maxD):"—",                 N?bp(N.maxS,N.maxD):"—",                 false],
     ["最低値",           A?bp(A.minS,A.minD):"—",                 N?bp(N.minS,N.minD):"—",                 false],
     ["基準値超えの回数", A?`${A.over} / ${A.n} 回　(${A.overPct}%)`:"—", N?`${N.over} / ${N.n} 回　(${N.overPct}%)`:"—", false],
-    ["脈拍　平均 / 最大",A&&A.avgP!==null?`${A.avgP} / ${A.maxP}`:"—", N&&N.avgP!==null?`${N.avgP} / ${N.maxP}`:"—", false],
+    ["脈拍　平均 / 最高 / 最低",A&&A.avgP!==null?`${A.avgP} / ${A.maxP} / ${A.minP}`:"—", N&&N.avgP!==null?`${N.avgP} / ${N.maxP} / ${N.minP}`:"—", false],
     ["測定回数",         A?`${A.n} 回`:"0 回",                     N?`${N.n} 回`:"0 回",                     false]
   ];
   const t0 = 182, lw = 44, cw = (M.w-lw)/2, rh = 8.2, hh = 7;
